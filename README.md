@@ -1,8 +1,10 @@
-# CIN Checker — Stage 4 (quality assurance)
+# CIN & LLPIN Checker
+
+**Live website:** [Open CIN Checker](https://jaswanth-surya.github.io/cin-checker/)
 
 A browser-compatible, dependency-free JavaScript engine for checking the format of Indian Corporate Identity Numbers (CINs) and Limited Liability Partnership Identification Numbers (LLPINs). Created for the FileSure AI Builder Internship assessment. Not an official FileSure or MCA product.
 
-**Stage status:** Validation engine and responsive UI implemented. Stage 4 core, simulated UI, static accessibility, and local server QA passed (92 tests). Real-browser verification remains pending; see [QA-REPORT.md](QA-REPORT.md). No public deployment or GitHub publication.
+**Project status:** Developed, tested and deployed on GitHub Pages. All 92 Node.js tests and automated Chromium checks passed. See [QA-REPORT.md](QA-REPORT.md) for testing evidence.
 
 ## Getting started
 
@@ -76,7 +78,7 @@ console.log(batch.summary);
 console.log(batch.results[0].decoded);
 ```
 
-The engine returns data, not HTML. The renderer displays user-controlled input with `textContent` or text nodes. Never insert raw identifiers into `innerHTML`. The UI contract tests check that raw data is not passed to innerHTML; actual browser injection testing remains pending.
+The engine returns data, not HTML. The renderer displays user-controlled input with `textContent` or text nodes. Never insert raw identifiers into `innerHTML`. The UI contract tests check that raw data is not passed to innerHTML; the subsequent Chromium injection test also passed.
 
 Each result includes:
 
@@ -128,9 +130,9 @@ Confidence labels: high (specific governmental support), supported (published co
 
 ## Limits / Stage 4 follow-up
 
-- Performance work is for core logic only. The 5,000-entry cap is a product decision; the UI paginates at ten entries per page; a 500,000-code-unit input cap prevents huge malformed pastes, and unreasonably long result text previews are bounded. Actual browser performance must be measured separately. Character-level diagnostics for a single maliciously long line are capped at 25 plus an omission notice.
+- Core logic and browser performance were measured separately. The 5,000-entry cap is a product decision; the UI paginates at ten entries per page; a 500,000-code-unit input cap prevents huge malformed pastes, and unreasonably long result text previews are bounded. Automated browser response time for 5,000 pre-populated identifiers was 181 ms on the tested laptop. Character-level diagnostics for a single maliciously long line are capped at 25 plus an omission notice.
 - Candidate classification is heuristic for malformed input. If type cannot be inferred, both expected formats are stated.
-- UI includes semantic labels, focus indicators, keyboard-operable native buttons and details, text status labels, and responsive CSS. These require real-browser and assistive-technology verification. Deployment remains pending.
+- UI includes semantic labels, focus indicators, keyboard-operable native buttons and details, text status labels, and responsive CSS. Browser layout and mobile focus checks passed. Full screen-reader testing remains unperformed.
 - Export original AI conversations using the chat-export process specified by FileSure. This README is not an AI-chat transcript. Do not upload unrelated personal resume information; clarify the handling of earlier unrelated material with FileSure.
 
 ## Stage 3: interface controls
@@ -145,7 +147,7 @@ Confidence labels: high (specific governmental support), supported (published co
 
 ## Stage 4 test evidence
 
-`node --test` ran 92 tests, all passed. This includes the 77 Stage 3 tests and 15 new regression tests (edge cases, static accessibility, UI logic and live local HTTP security). `node qa/performance.mjs` measures core processing. See [QA-REPORT.md](QA-REPORT.md) for the actual findings, measurements, and the optional real-browser procedure. UI contract tests use a DOM double, not Chromium. Actual visual layout, actual browser keyboard and XSS behavior, assistive technology and rendering performance remain pending. No public deployment has been performed.
+`node --test` ran 92 tests, all passed. This includes the 77 Stage 3 tests and 15 new regression tests (edge cases, static accessibility, UI logic and live local HTTP security). `node qa/performance.mjs` measures core processing. See [QA-REPORT.md](QA-REPORT.md) for the actual findings, measurements, and the optional real-browser procedure. UI contract tests use a DOM double, not Chromium. Subsequent Chromium checks passed for responsive layout, keyboard submission, mobile focus, synthetic markup protection and bulk processing. The website is publicly deployed. Full screen-reader testing remains unperformed.
 
 Fonts: IBM Plex Sans and DM Mono, included locally with their SIL Open Font License files. There are no remote font calls or runtime dependencies.
 

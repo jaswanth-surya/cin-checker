@@ -128,3 +128,12 @@ This update supersedes the earlier pending browser-test status.
 
 Automated browser evidence: qa/browser-results.json
 
+
+## Final Deployment Update
+
+The application has been published successfully on GitHub Pages.
+
+Live website: https://jaswanth-surya.github.io/cin-checker/
+
+The earlier pending browser checks were subsequently completed successfully. Full screen-reader testing and production hosting-specific HTTP header verification remain outside the completed checks.
+
