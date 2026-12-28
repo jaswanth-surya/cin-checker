@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Check and decode Indian Corporate Identity Numbers and LLP identification numbers, right in your browser.">
+  <meta name="theme-color" content="#182945">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>CIN Checker | Corporate identifiers</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./css/styles.css">
+  <script type="module" src="./js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to checker</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="./" aria-label="CIN Checker home">
+        <span class="brand-mark" aria-hidden="true">C<span class="brand-dot"></span></span>
+        <span>CIN<span class="brand-secondary">Checker</span></span>
+      </a>
+      <div class="header-right">
+        <span class="private-label"><span class="private-dot" aria-hidden="true"></span> Local processing</span>
+        <a class="header-link" href="#format-guide">Format guide <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="container" tabindex="-1">
+    <section class="page-intro" aria-labelledby="page-title">
+      <div>
+        <h1 id="page-title">CIN &amp; LLPIN checker</h1>
+        <p class="intro-copy">Validate Indian business identifiers and see what each segment means.</p>
+      </div>
+      <div class="scope-note">
+        <span class="info-icon" aria-hidden="true">i</span>
+        <div><strong>Format checks only</strong><span>Not an official registry lookup.</span></div>
+      </div>
+    </section>
+    <div class="workspace">
+        <section class="panel input-panel" aria-labelledby="input-title">
+          <div class="panel-heading">
+            <h2 id="input-title">Enter identifiers</h2>
+            <p>Paste CINs or LLPINs, one per line.</p>
+          </div>
+          <form id="checker-form" novalidate>
+            <label for="identifiers" class="input-label">CIN or LLPIN list</label>
+            <textarea id="identifiers" name="identifiers" rows="8" spellcheck="false" autocapitalize="characters" autocomplete="off" autocorrect="off" aria-describedby="input-hint input-count input-error" placeholder="L17110MH1973PLC019786&#10;U62013MH2023PTC411571&#10;AAA-1234"></textarea>
+            <div class="input-meta">
+              <span id="input-count" aria-live="polite">0 identifiers</span>
+              <span id="input-hint">Max. 5,000 identifiers / 500,000 characters</span>
+            </div>
+            <p id="input-error" class="inline-error" role="alert" hidden></p>
+            <button class="button primary" id="check-button" type="submit"><span class="search-icon" aria-hidden="true"></span> Check identifiers <span class="button-arrow" aria-hidden="true">→</span></button>
+            <div class="secondary-actions">
+              <button class="button secondary" id="examples-button" type="button">Load examples</button>
+              <button class="button secondary" id="clear-button" type="button">Clear</button>
+            </div>
+          </form>
+          <p class="privacy-note"><span class="private-dot" aria-hidden="true"></span> Identifiers stay in your browser.</p>
+        </section>
+      <section class="results-column" id="results" aria-labelledby="results-title">
+        <div class="results-heading">
+          <div>
+            <h2 id="results-title" tabindex="-1">Validation results</h2>
+            <p id="results-subtitle">Check a list to see its decoded fields.</p>
+          </div>
+          <span id="duplicate-count" class="duplicate-counter" hidden></span>
+        </div>
+        <dl class="metrics" aria-label="Validation summary">
+          <div class="metric metric-total"><dt>Total checked</dt><dd id="total-count">0</dd></div>
+          <div class="metric metric-valid"><dt><span class="metric-dot" aria-hidden="true"></span> Format valid</dt><dd id="valid-count">0</dd></div>
+          <div class="metric metric-review"><dt><span class="metric-dot" aria-hidden="true"></span> Needs review</dt><dd id="review-count">0</dd></div>
+          <div class="metric metric-invalid"><dt><span class="metric-dot" aria-hidden="true"></span> Invalid format</dt><dd id="invalid-count">0</dd></div>
+        </dl>
+        <p id="stale-notice" class="notice" hidden>Input has changed. Check identifiers again to refresh these results.</p>
+        <div class="panel results-panel">
+          <div id="results-toolbar" class="results-toolbar" hidden>
+            <div class="filter-group" role="group" aria-label="Filter validation results">
+              <button type="button" class="filter" data-filter="all" aria-pressed="true">All</button>
+              <button type="button" class="filter" data-filter="valid" aria-pressed="false">Valid</button>
+              <button type="button" class="filter" data-filter="review" aria-pressed="false">Review</button>
+              <button type="button" class="filter" data-filter="invalid" aria-pressed="false">Invalid</button>
+            </div>
+            <p id="result-range" class="result-range" aria-live="polite"></p>
+          </div>
+          <div id="results-list" class="results-list"></div>
+          <nav id="pagination" class="pagination" aria-label="Results pages" hidden>
+            <button id="previous-page" type="button" class="button secondary" aria-label="Previous results page">← Previous</button>
+            <span id="page-label"></span>
+            <button id="next-page" type="button" class="button secondary" aria-label="Next results page">Next →</button>
+          </nav>
+        </div>
+        <p class="results-footnote"><span class="info-icon" aria-hidden="true">i</span> A valid format does not confirm an entity exists, is active, or has the stated details today. Check <a href="https://www.mca.gov.in/" target="_blank" rel="noopener noreferrer">MCA master data</a> for official records.</p>
+      </section>
+      <section class="panel format-guide" id="format-guide" aria-labelledby="guide-title">
+          <div class="panel-heading">
+            <h2 id="guide-title">Format guide</h2>
+            <p>Recognise the two identifier types.</p>
+          </div>
+          <div class="guide-row">
+            <div><strong>Company CIN</strong><span class="guide-length">21 characters</span></div>
+            <div class="example-code" aria-label="Example CIN L17110MH1973PLC019786"><span>L</span><span>17110</span><span>MH</span><span>1973</span><span>PLC</span><span>019786</span></div>
+            <details class="guide-details">
+              <summary>What each segment means</summary>
+              <dl class="guide-list">
+                <div><dt>L / U</dt><dd>Listing status</dd></div>
+                <div><dt>17110</dt><dd>Industry code</dd></div>
+                <div><dt>MH</dt><dd>State / RoC code</dd></div>
+                <div><dt>1973</dt><dd>Incorporation year</dd></div>
+                <div><dt>PLC</dt><dd>Company type</dd></div>
+                <div><dt>019786</dt><dd>Registration number</dd></div>
+              </dl>
+            </details>
+          </div>
+          <div class="guide-row">
+            <div><strong>LLPIN</strong><span class="guide-length">8 characters</span></div>
+            <div class="example-code llp-example" aria-label="Example LLPIN AAA-1234"><span>AAA</span><span>-</span><span>1234</span></div>
+            <p class="guide-tip">Three letters, a hyphen and four digits. State and year are not encoded.</p>
+          </div>
+          <a class="source-link" href="https://www.mcacdm.nic.in/docs/metadata.pdf" target="_blank" rel="noopener noreferrer">MCA CIN reference <span aria-hidden="true">↗</span></a>
+        </section>
+    </div>
+    <div id="announcement" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+  </main>
+  <footer class="site-footer"><div class="footer-inner"><span>CIN Checker · Independent format checker</span></div></footer>
+  <noscript><p class="noscript">This checker needs JavaScript to validate identifiers. Please enable JavaScript and reload.</p></noscript>
+</body>
+</html>

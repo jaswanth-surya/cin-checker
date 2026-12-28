@@ -1,0 +1,2 @@
+5000 unique format-valid test identifiers, five runs (milliseconds): 59.11, 62.40, 33.65, 60.19, 76.23
+Logic only; browser rendering and responsiveness have not been tested.

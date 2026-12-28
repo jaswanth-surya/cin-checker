@@ -1,0 +1,105 @@
+[
+  {
+    "name": "Empty state and local fonts loaded",
+    "status": "pass"
+  },
+  {
+    "name": "Examples, live count, keyboard submission and result summary",
+    "status": "pass"
+  },
+  {
+    "name": "Expandable CIN fields and result filters",
+    "status": "pass"
+  },
+  {
+    "name": "Stale state, LLP fields, correction suggestion and duplicate detection",
+    "status": "pass"
+  },
+  {
+    "name": "Responsive layout 320px",
+    "status": "pass",
+    "viewport": 320,
+    "scrollWidth": 320,
+    "inputTop": -525.65625,
+    "inputBottom": 3.953125,
+    "resultsTop": 23.953125,
+    "resultsBottom": 2456.921875,
+    "guideTop": 2476.921875
+  },
+  {
+    "name": "Responsive layout 360px",
+    "status": "pass",
+    "viewport": 360,
+    "scrollWidth": 360,
+    "inputTop": -525.65625,
+    "inputBottom": 3.953125,
+    "resultsTop": 23.953125,
+    "resultsBottom": 2364.671875,
+    "guideTop": 2384.671875
+  },
+  {
+    "name": "Responsive layout 390px",
+    "status": "pass",
+    "viewport": 390,
+    "scrollWidth": 390,
+    "inputTop": -506.65625,
+    "inputBottom": 4.359375,
+    "resultsTop": 24.359375,
+    "resultsBottom": 2322.890625,
+    "guideTop": 2342.890625
+  },
+  {
+    "name": "Responsive layout 768px",
+    "status": "pass",
+    "viewport": 768,
+    "scrollWidth": 768,
+    "inputTop": -0.15625,
+    "inputBottom": 557.453125,
+    "resultsTop": -0.15625,
+    "resultsBottom": 2015.796875,
+    "guideTop": 575.453125
+  },
+  {
+    "name": "Responsive layout 1024px",
+    "status": "pass",
+    "viewport": 1024,
+    "scrollWidth": 1024,
+    "inputTop": 23.609375,
+    "inputBottom": 581.21875,
+    "resultsTop": 23.609375,
+    "resultsBottom": 1967.890625,
+    "guideTop": 599.21875
+  },
+  {
+    "name": "Responsive layout 1440px",
+    "status": "pass",
+    "viewport": 1440,
+    "scrollWidth": 1440,
+    "inputTop": 28.1875,
+    "inputBottom": 577.203125,
+    "resultsTop": 28.1875,
+    "resultsBottom": 1645.734375,
+    "guideTop": 595.203125
+  },
+  {
+    "name": "Mobile results focus",
+    "status": "pass"
+  },
+  {
+    "name": "Adversarial markup displayed as text, no injected elements",
+    "status": "pass"
+  },
+  {
+    "name": "5,000 identifier rendering, navigation and observable latency",
+    "status": "pass",
+    "responseMs": 181
+  },
+  {
+    "name": "Oversized text/line limits and clear",
+    "status": "pass"
+  },
+  {
+    "name": "No page errors, console errors or external network requests",
+    "status": "pass"
+  }
+]

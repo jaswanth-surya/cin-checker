@@ -1,0 +1,18 @@
+{
+  "name": "cin-checker",
+  "version": "0.4.0",
+  "private": true,
+  "type": "module",
+  "description": "Dependency-free CIN and LLPIN checker (Stage 4 QA)",
+  "scripts": {
+    "test": "node --test",
+    "demo": "node demo.js",
+    "benchmark": "node benchmark.js",
+    "dev": "node serve.js",
+    "qa:performance": "node qa/performance.mjs",
+    "qa:browser": "node qa/browser-checks.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
